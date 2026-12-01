@@ -32,6 +32,24 @@ function Header() {
 
     };
 
+    const VietnamFlag = () => (
+        <svg viewBox="0 0 30 20" className="h-5 w-[30px] rounded-sm shadow-sm" aria-hidden="true">
+            <rect width="30" height="20" fill="#da251d" />
+            <path d="m15 3.2 1.8 5.1 5.4.1-4.3 3.2 1.6 5.2-4.5-3.1-4.5 3.1 1.6-5.2-4.3-3.2 5.4-.1z" fill="#ff0" />
+        </svg>
+    );
+
+    const KoreaFlag = () => (
+        <svg viewBox="0 0 30 20" className="h-5 w-[30px] rounded-sm border border-gray-200 shadow-sm" aria-hidden="true">
+            <rect width="30" height="20" fill="white" />
+            <path d="M15 5a5 5 0 0 1 0 10 2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5Z" fill="#cd2e3a" />
+            <path d="M15 15a5 5 0 0 1 0-10 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 0 5Z" fill="#0047a0" />
+            <g stroke="#111" strokeWidth="0.75">
+                <path d="M5 4h5M5 6h5M5 8h5M20 4h2m1 0h2M20 6h5M20 8h2m1 0h2M5 12h2m1 0h2M5 14h5M5 16h2m1 0h2M20 12h5M20 14h2m1 0h2M20 16h5" />
+            </g>
+        </svg>
+    );
+
     useEffect(() => {
 
         const click = (e) => {
@@ -96,7 +114,8 @@ function Header() {
             : "text-gray-700 hover:bg-white/40"
     }`}
 >
-    🇻🇳
+    <span className="sr-only">Tiếng Việt</span>
+    <VietnamFlag />
 </button>
 
                         <button
@@ -107,7 +126,8 @@ function Header() {
             : "text-gray-700 hover:bg-white/40"
     }`}
 >
-    🇰🇷
+    <span className="sr-only">한국어</span>
+    <KoreaFlag />
 </button>
 
                     </div>
