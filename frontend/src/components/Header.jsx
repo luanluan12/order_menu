@@ -35,11 +35,11 @@ function Header() {
   };
 
   return (
-    <header className="flex h-24 items-center justify-between border-b border-gray-200 bg-[#F7F8FC] px-10">
+      <header className="flex h-20 items-center justify-between border-b border-gray-200 bg-[#F7F8FC] px-6 2xl:h-24 2xl:px-10">
       {/* Left */}
 
       <div>
-        <h1 className="text-3xl font-bold text-gray-800">
+        <h1 className="text-2xl font-bold text-gray-800 2xl:text-3xl">
           Hello,
           <span className="ml-2 text-orange-600">{user?.name || "Admin"}</span>
           👋

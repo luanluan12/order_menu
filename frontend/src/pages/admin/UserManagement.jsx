@@ -280,22 +280,31 @@ function UserManagement() {
 
       <div className="hidden overflow-hidden rounded-xl bg-white shadow lg:block">
         <div className="max-h-[65vh] overflow-auto">
-          <table className="w-full min-w-[1100px]">
+          <table className="w-full min-w-[1080px] table-fixed">
+            <colgroup>
+              <col className="w-[12%]" />
+              <col className="w-[18%]" />
+              <col className="w-[24%]" />
+              <col className="w-[7%]" />
+              <col className="w-[10%]" />
+              <col className="w-[15%]" />
+              <col className="w-[14%]" />
+            </colgroup>
             <thead className="sticky top-0 z-10 bg-gray-100">
             <tr>
-              <th className="px-4 py-3 text-left">Employee ID</th>
+              <th className="px-2 py-3 text-left">Employee ID</th>
 
-              <th className="px-4 py-3 text-left">Name</th>
+              <th className="px-2 py-3 text-left">Name</th>
 
-              <th className="px-4 py-3 text-left">Email</th>
+              <th className="px-2 py-3 text-left">Email</th>
 
-              <th className="px-4 py-3 text-center">Floor</th>
+              <th className="px-2 py-3 text-center">Floor</th>
 
-              <th className="px-4 py-3 text-center">Role</th>
+              <th className="px-2 py-3 text-center">Role</th>
 
-              <th className="px-4 py-3 text-center">Status</th>
+              <th className="px-2 py-3 text-center">Status</th>
 
-              <th className="px-4 py-3 text-center">Action</th>
+              <th className="px-2 py-3 text-center">Action</th>
             </tr>
           </thead>
 
@@ -315,46 +324,46 @@ function UserManagement() {
             ) : (
               filteredUsers.map((user) => (
                 <tr key={user._id} className="border-t hover:bg-gray-50">
-                  <td className="px-4 py-3">{user.employeeId}</td>
+                  <td className="break-words px-2 py-3">{user.employeeId}</td>
 
-                  <td className="px-4 py-3">{user.name}</td>
+                  <td className="break-words px-2 py-3">{user.name}</td>
 
-                  <td className="px-4 py-3">{user.email}</td>
+                  <td className="break-all px-2 py-3">{user.email}</td>
 
-                  <td className="px-4 py-3 text-center">{user.floor}</td>
+                  <td className="px-2 py-3 text-center">{user.floor}</td>
 
-                  <td className="px-4 py-3 text-center">
+                  <td className="break-words px-2 py-3 text-center">
                     <span className="bg-blue-100 text-blue-700 rounded px-3 py-1">
                       {user.role}
                     </span>
                   </td>
 
-                  <td className="px-4 py-3 text-center">
+                  <td className="px-2 py-3 text-center">
                     <span
-                      className={`rounded-full px-3 py-1 text-sm font-medium ${getStatus(user).className}`}
+                      className={`inline-block max-w-full whitespace-normal rounded-full px-2 py-1 text-xs font-medium xl:whitespace-nowrap xl:text-sm ${getStatus(user).className}`}
                     >
                       {getStatus(user).text}
                     </span>
                   </td>
 
-                  <td className="px-4 py-3 text-center">
-                    <div className="flex flex-wrap justify-center gap-2">
+                  <td className="px-2 py-3 text-center">
+                    <div className="flex flex-nowrap justify-center gap-1">
                       <button
                         onClick={() => handleEdit(user)}
-                        className="rounded bg-blue-500 p-2 text-white hover:bg-blue-600"
+                        className="shrink-0 rounded bg-blue-500 p-1.5 text-white hover:bg-blue-600"
                       >
                         <FaEdit />
                       </button>
 
                       <button
                         onClick={() => handleDelete(user._id)}
-                        className="rounded bg-red-500 p-2 text-white hover:bg-red-600"
+                        className="shrink-0 rounded bg-red-500 p-1.5 text-white hover:bg-red-600"
                       >
                         <FaTrash />
                       </button>
                       <button
                         onClick={() => handleResetPassword(user._id)}
-                        className="rounded bg-yellow-500 p-2 text-white"
+                        className="shrink-0 rounded bg-yellow-500 p-1.5 text-white"
                       >
                         <FaKey />
                       </button>
@@ -363,7 +372,7 @@ function UserManagement() {
                         disabled={
                           user.status === "inactive" || !!user.inactiveFrom
                         }
-                        className="rounded bg-gray-700 p-2 text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-40"
+                        className="shrink-0 rounded bg-gray-700 p-1.5 text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         <FaUserSlash />
                       </button>

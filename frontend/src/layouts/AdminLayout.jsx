@@ -21,7 +21,7 @@ function AdminLayout() {
 
       {/* Sidebar Desktop */}
 
-      <aside className="hidden w-[280px] shrink-0 border-r border-gray-200 bg-white lg:block">
+      <aside className="hidden w-[240px] shrink-0 border-r border-gray-200 bg-white lg:block 2xl:w-[280px]">
         <Sidebar onClose={() => setOpen(false)} />
       </aside>
 
@@ -65,7 +65,7 @@ function AdminLayout() {
 
         {/* Content */}
 
-        <main className="flex-1 overflow-y-auto p-4 lg:p-8">
+        <main className="flex-1 overflow-y-auto p-4 lg:p-5 2xl:p-8">
           <div className="mx-auto max-w-[1500px]">
             <Outlet />
           </div>
