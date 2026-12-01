@@ -306,23 +306,23 @@ function OrderManagement() {
 
       <div className="hidden overflow-hidden rounded-2xl border bg-white shadow lg:block">
         <div className="max-h-[65vh] overflow-auto">
-        <table className="w-full min-w-[1100px]">
+        <table className="w-full min-w-[1240px] table-fixed">
           <thead className="sticky top-0 z-10 bg-gray-50 shadow-sm">
             <tr>
-              <th className="p-4 text-left">STT</th>
+              <th className="w-[5%] p-3 text-left">STT</th>
 
-              <th className="p-4 text-left">Nhân viên</th>
+              <th className="w-[18%] p-3 text-left">Nhân viên</th>
 
-              <th className="p-4 text-left">Email</th>
+              <th className="w-[25%] p-3 text-left">Email</th>
 
-              <th className="p-4 text-center">Tầng</th>
+              <th className="w-[7%] p-3 text-center">Tầng</th>
 
-              <th className="p-4 text-center">Tuần</th>
+              <th className="w-[10%] p-3 text-center whitespace-nowrap">Tuần</th>
 
-              <th className="p-4 text-center">Nhận hôm nay</th>
-              <th className="p-4 text-center">Check-in</th>
+              <th className="w-[12%] p-3 text-center">Nhận hôm nay</th>
+              <th className="w-[11%] p-3 text-center whitespace-nowrap">Check-in</th>
 
-              <th className="p-4 text-center">Chi tiết</th>
+              <th className="w-[12%] p-3 text-center whitespace-nowrap">Chi tiết</th>
             </tr>
           </thead>
 
@@ -339,17 +339,17 @@ function OrderManagement() {
 
                 return (
                   <tr key={order._id} className="border-t hover:bg-gray-50">
-                    <td className="p-4">{index + 1}</td>
+                    <td className="whitespace-nowrap p-3">{index + 1}</td>
 
-                    <td className="p-4">{order.user?.name}</td>
+                    <td className="break-words p-3">{order.user?.name}</td>
 
-                    <td className="p-4">{order.user?.email}</td>
+                    <td className="break-all p-3">{order.user?.email}</td>
 
-                    <td className="p-4 text-center">{order.user?.floor}</td>
+                    <td className="whitespace-nowrap p-3 text-center">{order.user?.floor}</td>
 
-                    <td className="p-4 text-center">{order.week}</td>
+                    <td className="whitespace-nowrap p-3 text-center">{order.week}</td>
 
-                    <td className="p-4 text-center">
+                    <td className="whitespace-nowrap p-3 text-center">
                       <span
                         title={
                           todayOrder?.receivedAt
@@ -368,27 +368,27 @@ function OrderManagement() {
                       </span>
                     </td>
 
-                    <td className="p-4 text-center">
+                    <td className="whitespace-nowrap p-3 text-center">
                       {todayOrder?.received ? (
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-green-100 px-3 py-2 text-sm font-semibold text-green-700">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-green-100 px-2 py-2 text-sm font-semibold text-green-700">
                           <Check size={16} />
                           Đã nhận
                         </span>
                       ) : (
                         <button
                           onClick={() => handleManualCheckin(order)}
-                          className="rounded-lg bg-orange-500 px-4 py-2 text-white transition hover:bg-orange-600"
+                          className="whitespace-nowrap rounded-lg bg-orange-500 px-3 py-2 text-white transition hover:bg-orange-600"
                         >
                           Check-in
                         </button>
                       )}
                     </td>
 
-                    <td className="p-4 text-center">
-                      <div className="flex justify-center gap-2">
+                    <td className="whitespace-nowrap p-3 text-center">
+                      <div className="flex flex-nowrap justify-center gap-2">
                         <button
                           onClick={() => setSelectedOrder(order)}
-                          className="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+                          className="whitespace-nowrap rounded-lg bg-blue-600 px-3 py-2 text-white hover:bg-blue-700"
                         >
                           Xem
                         </button>
@@ -396,7 +396,7 @@ function OrderManagement() {
                           <button
                             onClick={() => openOrderEditor(order)}
                             disabled={loadingEditOrder}
-                            className="rounded-lg bg-orange-500 px-4 py-2 text-white hover:bg-orange-600"
+                            className="whitespace-nowrap rounded-lg bg-orange-500 px-3 py-2 text-white hover:bg-orange-600"
                           >
                             Sửa
                           </button>
