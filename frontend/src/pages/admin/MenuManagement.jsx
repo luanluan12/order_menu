@@ -21,6 +21,19 @@ import {
     setDayOrderingClosed,
 } from "../../api/menuApi";
 
+const getMenuDateRange = (menu) => {
+    const dates = (menu.days || [])
+        .map((day) => day.date)
+        .filter(Boolean)
+        .map((date) => new Date(date))
+        .sort((a, b) => a - b);
+
+    if (!dates.length) return "";
+
+    const formatDate = (date) => date.toLocaleDateString("vi-VN");
+    return `${formatDate(dates[0])} - ${formatDate(dates[dates.length - 1])}`;
+};
+
 function MenuManagement() {
     const [menus, setMenus] = useState([]);
     const [filteredMenus, setFilteredMenus] = useState([]);
@@ -343,6 +356,11 @@ const confirmPublish = async () => {
                                         <td className="px-4 py-3 font-semibold">
 
                                             {menu.week}
+                                            {getMenuDateRange(menu) && (
+                                                <div className="mt-1 text-sm font-normal text-gray-500">
+                                                    {getMenuDateRange(menu)}
+                                                </div>
+                                            )}
 
                                         </td>
 
@@ -491,6 +509,12 @@ const confirmPublish = async () => {
                                 {menu.week}
 
                             </h2>
+
+                            {getMenuDateRange(menu) && (
+                                <p className="mt-1 text-sm text-gray-500">
+                                    {getMenuDateRange(menu)}
+                                </p>
+                            )}
 
                             <p className="text-sm text-gray-500">
 
