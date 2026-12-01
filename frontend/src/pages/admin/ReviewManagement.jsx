@@ -9,8 +9,22 @@ import {
 } from "lucide-react";
 import { getReviews } from "../../api/orderApi";
 
+function getCurrentIsoWeek() {
+  const today = new Date();
+  const date = new Date(
+    Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()),
+  );
+  const day = date.getUTCDay() || 7;
+
+  date.setUTCDate(date.getUTCDate() + 4 - day);
+  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+  const week = Math.ceil(((date - yearStart) / 86400000 + 1) / 7);
+
+  return `${date.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+
 function ReviewManagement() {
-  const [week, setWeek] = useState("");
+  const [week, setWeek] = useState(getCurrentIsoWeek);
   const [loading, setLoading] = useState(false);
   const [reviews, setReviews] = useState([]);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -31,8 +45,29 @@ function ReviewManagement() {
   };
 
   useEffect(() => {
-    loadReviews();
-  }, []);
+    let cancelled = false;
+
+    const loadSelectedWeek = async () => {
+      try {
+        setLoading(true);
+        const res = await getReviews({ week });
+        if (!cancelled) setReviews(res.data.data);
+      } catch (err) {
+        if (!cancelled) {
+          alert(
+            err.response?.data?.message || "Không tải được danh sách đánh giá.",
+          );
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    loadSelectedWeek();
+    return () => {
+      cancelled = true;
+    };
+  }, [week]);
 
   const average = useMemo(() => {
     if (!reviews.length) return 0;
