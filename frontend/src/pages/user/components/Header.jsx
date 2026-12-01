@@ -32,24 +32,6 @@ function Header() {
 
     };
 
-    const VietnamFlag = () => (
-        <svg viewBox="0 0 30 20" className="h-5 w-[30px] rounded-sm shadow-sm" aria-hidden="true">
-            <rect width="30" height="20" fill="#da251d" />
-            <path d="m15 3.2 1.8 5.1 5.4.1-4.3 3.2 1.6 5.2-4.5-3.1-4.5 3.1 1.6-5.2-4.3-3.2 5.4-.1z" fill="#ff0" />
-        </svg>
-    );
-
-    const KoreaFlag = () => (
-        <svg viewBox="0 0 30 20" className="h-5 w-[30px] rounded-sm border border-gray-200 shadow-sm" aria-hidden="true">
-            <rect width="30" height="20" fill="white" />
-            <path d="M15 5a5 5 0 0 1 0 10 2.5 2.5 0 0 0 0-5 2.5 2.5 0 0 1 0-5Z" fill="#cd2e3a" />
-            <path d="M15 15a5 5 0 0 1 0-10 2.5 2.5 0 0 0 0 5 2.5 2.5 0 0 1 0 5Z" fill="#0047a0" />
-            <g stroke="#111" strokeWidth="0.75">
-                <path d="M5 4h5M5 6h5M5 8h5M20 4h2m1 0h2M20 6h5M20 8h2m1 0h2M5 12h2m1 0h2M5 14h5M5 16h2m1 0h2M20 12h5M20 14h2m1 0h2M20 16h5" />
-            </g>
-        </svg>
-    );
-
     useEffect(() => {
 
         const click = (e) => {
@@ -108,26 +90,28 @@ function Header() {
 
                         <button
     onClick={() => changeLanguage("vi")}
-    className={`px-3 py-2 transition ${
+    title="Tiếng Việt"
+    aria-label="Tiếng Việt"
+    className={`flex items-center justify-center px-2.5 py-2 transition ${
         i18n.language === "vi"
             ? "bg-orange-500 text-white"
             : "text-gray-700 hover:bg-white/40"
     }`}
 >
-    <span className="sr-only">Tiếng Việt</span>
-    <VietnamFlag />
+    <img src="https://flagcdn.com/20x15/vn.png" alt="" width="18" height="14" />
 </button>
 
                         <button
     onClick={() => changeLanguage("ko")}
-    className={`px-3 py-2 transition ${
+    title="한국어"
+    aria-label="한국어"
+    className={`flex items-center justify-center px-2.5 py-2 transition ${
         i18n.language === "ko"
             ? "bg-orange-500 text-white"
             : "text-gray-700 hover:bg-white/40"
     }`}
 >
-    <span className="sr-only">한국어</span>
-    <KoreaFlag />
+    <img src="https://flagcdn.com/20x15/kr.png" alt="" width="18" height="14" />
 </button>
 
                     </div>
