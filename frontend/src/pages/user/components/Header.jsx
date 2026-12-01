@@ -86,7 +86,7 @@ function Header() {
 
                     {/* Language */}
 
-                    <div className="overflow-hidden rounded-xl border border-white/40 bg-white/30 shadow-md backdrop-blur-md">
+                    <div className="inline-flex overflow-hidden rounded-xl border border-white/40 bg-white/30 shadow-md backdrop-blur-md">
 
                         <button
     onClick={() => changeLanguage("vi")}
