@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { Component, lazy, Suspense } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import PrivateRoute from "../components/PrivateRoute";
 import { useAuth } from "../context/AuthContext";
@@ -27,9 +27,44 @@ const PageLoading = () => (
   </div>
 );
 
+class RouteErrorBoundary extends Component {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
+          <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow">
+            <h1 className="text-xl font-bold text-slate-900">
+              Không tải được trang
+            </h1>
+            <p className="mt-2 text-slate-600">
+              Có thể trang vừa được cập nhật. Hãy tải lại để tiếp tục.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-5 rounded-xl bg-blue-600 px-5 py-3 font-semibold text-white hover:bg-blue-700"
+            >
+              Tải lại trang
+            </button>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
 function AppRoutes() {
   const { user } = useAuth();
   return (
+    <RouteErrorBoundary>
     <Suspense fallback={<PageLoading />}>
       <Routes>
       {/* Login */}
@@ -113,6 +148,7 @@ function AppRoutes() {
       </Route>
       </Routes>
     </Suspense>
+    </RouteErrorBoundary>
   );
 }
 

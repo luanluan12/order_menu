@@ -14,6 +14,19 @@ import "@fontsource/be-vietnam-pro/700.css";
 
 import "./i18n";
 
+const chunkReloadKey = "eoc-menu:chunk-reload";
+
+window.addEventListener("vite:preloadError", (event) => {
+  event.preventDefault();
+
+  if (sessionStorage.getItem(chunkReloadKey)) return;
+
+  sessionStorage.setItem(chunkReloadKey, "1");
+  window.location.reload();
+});
+
+window.setTimeout(() => sessionStorage.removeItem(chunkReloadKey), 15000);
+
 ReactDOM.createRoot(document.getElementById("root")).render(
 
   <BrowserRouter>
